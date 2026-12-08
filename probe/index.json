@@ -1,32 +1,20 @@
 [
  {
-  "name": "nuv_jun27_post",
+  "name": "nuv-jun",
   "status": 200,
-  "bytes": 183668,
-  "url": "https://rifugionuvolau.it/en/availability/?view=availability&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7",
-  "method": "POST",
-  "data": {
-   "month": "1811808000",
-   "room_ids[]": [
-    "4",
-    "6",
-    "8",
-    "5",
-    "7"
-   ],
-   "showtype": "2"
-  }
- },
- {
-  "name": "nuv_jun27_get",
-  "status": 200,
-  "bytes": 183728,
+  "bytes": 182352,
   "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1811808000&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7"
  },
  {
-  "name": "nuv_roomdetails",
+  "name": "nuv-base",
   "status": 200,
-  "bytes": 127705,
-  "url": "https://rifugionuvolau.it/en/availability/?view=roomdetails&roomid=8&checkin=1813708800"
+  "bytes": 169983,
+  "url": "https://rifugionuvolau.it/en/availability/"
+ },
+ {
+  "name": "nuv-jan",
+  "status": 200,
+  "bytes": 132161,
+  "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1798761600&room_ids%5B0%5D=4"
  }
 ]
