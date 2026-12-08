@@ -318,7 +318,6 @@ def check_bukly(hut, nights, prevs):
 VIK_TABLE_RE = re.compile(r'data-room-table="(\d+)"(.*?)</table>', re.S)
 VIK_CELL_RE = re.compile(r'data-cell-date="(\d\d)/(\d\d)/(\d{4})"[^>]*>\s*<span[^>]*'
                          r'data-units-booked="\d+"\s+data-units-left="(\d+)"')
-VIK_MONTH_RE = re.compile(r'<option value="(\d+)" selected="selected">')
 
 
 def vik_link(hut, month):
@@ -329,13 +328,12 @@ def vik_link(hut, month):
 
 def vik_month(hut, month):
     """{date: dorm beds left, summed over bed types} for one month ("YYYY-MM")."""
-    url, ts = vik_link(hut, month)
+    url, _ = vik_link(hut, month)
     r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     r.raise_for_status()
     time.sleep(PAUSE)
-    m = VIK_MONTH_RE.search(r.text)
-    if not m or m.group(1) != ts:
-        raise ValueError(f"availability page didn't show {month}")
+    # The month dropdown's values switched from UTC to Europe/Rome midnight on
+    # 7 Dec 2026, so check the calendar cells' own dates instead of the dropdown.
     left = {}
     for _, table in VIK_TABLE_RE.findall(r.text):
         for dd, mm, yyyy, n in VIK_CELL_RE.findall(table):
@@ -344,7 +342,7 @@ def vik_month(hut, month):
                 continue
             left[day] = left.get(day, 0) + int(n)
     if not left:
-        raise ValueError("availability calendar not found (layout changed?)")
+        raise ValueError(f"availability page didn't show {month} (layout changed?)")
     return left
 
 
