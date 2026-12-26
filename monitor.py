@@ -320,6 +320,10 @@ VIK_CELL_RE = re.compile(r'data-cell-date="(\d\d)/(\d\d)/(\d{4})"[^>]*>\s*<span[
                          r'data-units-booked="\d+"\s+data-units-left="(\d+)"')
 
 
+class Maintenance(RuntimeError):
+    """The hut's site is showing a "coming soon" page instead of its calendar."""
+
+
 def vik_link(hut, month):
     ts = int(dt.datetime(int(month[:4]), int(month[5:7]), 1, tzinfo=dt.timezone.utc).timestamp())
     rooms = "".join(f"&room_ids%5B{i}%5D={r}" for i, r in enumerate(hut["room_ids"]))
@@ -342,6 +346,8 @@ def vik_month(hut, month):
                 continue
             left[day] = left.get(day, 0) + int(n)
     if not left:
+        if "sp-seedprod" in r.text:  # WordPress SeedProd maintenance page, sent as HTTP 200
+            raise Maintenance("hut's site is in maintenance mode, no calendar shown")
         raise ValueError(f"availability page didn't show {month} (layout changed?)")
     return left
 
@@ -699,7 +705,8 @@ def main():
             try:
                 by_plan = CHECKS[hut["check"]](hut, {p["id"]: plan_night(hut, p) for p in PLANS}, prevs)
             except Exception as e:  # noqa: BLE001 - never crash the whole run
-                by_plan = {p["id"]: {"status": ERROR, "detail": f"{type(e).__name__}: {e}"[:200]} for p in PLANS}
+                by_plan = {p["id"]: {"status": ERROR, "detail": f"{type(e).__name__}: {e}"[:200],
+                                     "maintenance": isinstance(e, Maintenance)} for p in PLANS}
             jobs = [(p, keys[p["id"]], by_plan[p["id"]], prevs[p["id"]]) for p in PLANS]
         else:
             prev = state.get(hut["id"], {})
@@ -740,6 +747,8 @@ def main():
                   and plan in (None, PLANS[0])):  # plans share requests - one warning is enough
                 if res.get("blocked"):
                     why = "The site is blocking automated checks - check it by hand for now."
+                elif res.get("maintenance"):
+                    why = "Nothing to fix here - you'll get a message when the calendar is back."
                 elif res.get("unreachable"):
                     why = ("The site can't be reached (down, or blocking automated checks) - "
                            f"check it by hand for now: {esc(hut.get('book_url') or res.get('link', ''))}")
