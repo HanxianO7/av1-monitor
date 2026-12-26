@@ -1,20 +1,20 @@
 [
  {
-  "name": "nuv-jun",
+  "name": "nuv_dec26_jun",
   "status": 200,
-  "bytes": 182352,
+  "bytes": 7109,
   "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1811808000&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7"
  },
  {
-  "name": "nuv-base",
+  "name": "nuv_dec26_jul",
   "status": 200,
-  "bytes": 169983,
-  "url": "https://rifugionuvolau.it/en/availability/"
+  "bytes": 7109,
+  "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1814400000&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7"
  },
  {
-  "name": "nuv-jan",
+  "name": "nuv_dec26_base",
   "status": 200,
-  "bytes": 132161,
-  "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1798761600&room_ids%5B0%5D=4"
+  "bytes": 173015,
+  "url": "https://rifugionuvolau.it/en/availability/"
  }
 ]
