@@ -1,6 +1,6 @@
 # Alta Via 1 booking monitor
 
-Last check: **27 Dec 2026 14:05 Kuala Lumpur** · 07:05 Italy
+Last check: **27 Dec 2026 15:05 Kuala Lumpur** · 08:05 Italy
 
 Trip: 2 guests · dorm only · half board
 
