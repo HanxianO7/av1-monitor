@@ -320,6 +320,15 @@ VIK_CELL_RE = re.compile(r'data-cell-date="(\d\d)/(\d\d)/(\d{4})"[^>]*>\s*<span[
                          r'data-units-booked="\d+"\s+data-units-left="(\d+)"')
 
 
+# Since 23 Dec 2026 the site shows a SeedProd "coming soon" page ("Come back in a
+# few minutes, I am working to improve this system") for every uncached URL.
+VIK_MAINT_RE = re.compile(r"sp-seedprod|working to improve this system|Torna a visitarci", re.I)
+
+
+class SiteMaintenance(Exception):
+    pass
+
+
 def vik_link(hut, month):
     ts = int(dt.datetime(int(month[:4]), int(month[5:7]), 1, tzinfo=dt.timezone.utc).timestamp())
     rooms = "".join(f"&room_ids%5B{i}%5D={r}" for i, r in enumerate(hut["room_ids"]))
@@ -334,6 +343,9 @@ def vik_month(hut, month):
     time.sleep(PAUSE)
     # The month dropdown's values switched from UTC to Europe/Rome midnight on
     # 7 Dec 2026, so check the calendar cells' own dates instead of the dropdown.
+    if not VIK_TABLE_RE.search(r.text) and VIK_MAINT_RE.search(r.text):
+        raise SiteMaintenance("site is in maintenance mode (\"Come back in a few minutes, I am "
+                              "working to improve this system\") - booking calendar offline")
     left = {}
     for _, table in VIK_TABLE_RE.findall(r.text):
         for dd, mm, yyyy, n in VIK_CELL_RE.findall(table):
@@ -355,8 +367,13 @@ def check_vik(hut, nights, prevs):
     if controls:
         months.append(controls[now_utc().hour % len(controls)])
     cal = {}
-    for m in months:
-        cal.update(vik_month(hut, m))
+    try:
+        for m in months:
+            cal.update(vik_month(hut, m))
+    except SiteMaintenance as e:
+        link = vik_link(hut, next(iter(nights.values()))[:7])[0]
+        return {pid: {"status": ERROR, "detail": str(e), "maintenance": True, "link": link}
+                for pid in nights}
     open_days = sorted(k for k, v in cal.items() if v)
     results = {}
     for pid, night in nights.items():
@@ -736,8 +753,13 @@ def main():
                         f"\n{esc(res.get('detail', ''))}\n{esc(res.get('dated_link') or res['link'])}")
             elif status == WATCHING and res.get("changed") and (ALERTS["page_changes"] or hut.get("alert_changes")):
                 send = f"📝 <b>{esc(hut['name'])}</b> booking text changed:\n{esc(res['detail'])}\n{esc(res['link'])}"
+            elif (res.get("maintenance") and not prev.get("maintenance")
+                  and plan in (None, PLANS[0])):  # site went into maintenance mode
+                send = (f"🛠️ <b>{esc(hut['name'])}</b> booking site is in maintenance mode, "
+                        f"so your night can't be checked.\nYou'll get an alert as soon as it's back "
+                        f"(and at once if your night is open).\n{esc(hut.get('book_url') or res.get('link', ''))}")
             elif (status == ERROR and res["errors"] == ALERTS["error_after_runs"]
-                  and plan in (None, PLANS[0])):  # plans share requests - one warning is enough
+                  and not res.get("maintenance") and plan in (None, PLANS[0])):  # plans share requests - one warning is enough
                 if res.get("blocked"):
                     why = "The site is blocking automated checks - check it by hand for now."
                 elif res.get("unreachable"):
