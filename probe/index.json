@@ -1,26 +1,44 @@
 [
  {
-  "name": "nuv_dec29_jun",
+  "name": "nuv_d29_post_jun",
+  "status": 200,
+  "bytes": 7087,
+  "url": "https://rifugionuvolau.it/en/availability/?view=availability&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7",
+  "method": "POST",
+  "data": {
+   "month": "1811800800",
+   "room_ids[]": [
+    "4",
+    "6",
+    "8",
+    "5",
+    "7"
+   ],
+   "showtype": "2"
+  }
+ },
+ {
+  "name": "nuv_d29_rome_jun",
   "status": 200,
   "bytes": 7109,
-  "url": "https://rifugionuvolau.it/en/availability/?view=availability&month=1811808000&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7"
+  "url": "https://rifugionuvolau.it/en/availability/?view=availability&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7&month=1811800800"
  },
  {
-  "name": "nuv_dec29_base",
+  "name": "nuv_d29_formurl",
   "status": 200,
-  "bytes": 173015,
-  "url": "https://rifugionuvolau.it/en/availability/"
+  "bytes": 7087,
+  "url": "https://rifugionuvolau.it/en/availability/?view=availability&room_ids%5B0%5D=4&room_ids%5B1%5D=6&room_ids%5B2%5D=8&room_ids%5B3%5D=5&room_ids%5B4%5D=7"
  },
  {
-  "name": "nuv_dec29_home",
+  "name": "nuv_d29_bust",
   "status": 200,
-  "bytes": 314292,
-  "url": "https://rifugionuvolau.it/en/"
+  "bytes": 6988,
+  "url": "https://rifugionuvolau.it/en/availability/?x=1"
  },
  {
-  "name": "nuv_dec29_jun_it",
+  "name": "nuv_d29_home_bust",
   "status": 200,
-  "bytes": 173887,
-  "url": "https://rifugionuvolau.it/disponibilita/"
+  "bytes": 6975,
+  "url": "https://rifugionuvolau.it/en/?x=1"
  }
 ]
