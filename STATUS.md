@@ -1,6 +1,6 @@
 # Alta Via 1 booking monitor
 
-Last check: **01 Jan 2027 06:05 Kuala Lumpur** · 23:05 Italy
+Last check: **01 Jan 2027 07:05 Kuala Lumpur** · 00:05 Italy
 
 Trip: 2 guests · dorm only · half board
 
@@ -11,7 +11,7 @@ Trip: 2 guests · dorm only · half board
 | ✅ [Sennes](https://www.sennes.com/en/contact/) | preferred | 21 Jun | **BOOKED** | Booked for Mon 21 Jun 2027 - checks and alerts stopped |
 | ✅ [Ücia dles Muntagnoles](https://muntagnoles.com/index.php/it/info-prenotazioni) | backup | 22 Jun | **BOOKED** | Booked for Tue 22 Jun 2027 - checks and alerts stopped |
 | ✅ [Scotoni](https://scotoni.bukly.com/it) | backup | 23 Jun | **BOOKED** | Booked for Wed 23 Jun 2027 - checks and alerts stopped |
-| [Nuvolau](https://rifugionuvolau.it/en/availability/) | preferred | 24 Jun | **ERROR** | ValueError: availability page didn't show 2027-08 (layout changed?) |
+| [Nuvolau](https://rifugionuvolau.it/en/availability/) | preferred | 24 Jun | **ERROR** | ReadTimeout: HTTPSConnectionPool(host='rifugionuvolau.it', port=443): Read timed out. (read timeout=25) |
 | [Averau](https://rifugioaverau.bukly.com/) | backup | [24 Jun](https://rifugioaverau.bukly.com/hotel/2027-06-24/2027-06-25) | **LIVE - your night full** | 2027 calendar live (60 nights open), your night closed |
 | ✅ [Città di Fiume](https://rifugiocittadifiume.it/prenota/) | preferred | 25 Jun | **BOOKED** | Booked for Fri 25 Jun 2027 - checks and alerts stopped |
 | ✅ [Sonino al Coldai](https://rifugiocoldai.com/Booking/index_en.php) | preferred | 26 Jun | **BOOKED** | Booked for Sat 26 Jun 2027 (moved from 25 Jun) - checks and alerts stopped |
